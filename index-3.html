@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Clean Canada — Canada's Cleanest Spaces. Guaranteed.</title>
+    <meta
+      name="description"
+      content="Residential & commercial cleaning across Canada. Insured, eco-safe, satisfaction guaranteed. Get a free quote in under 2 minutes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --white: #ffffff;
+        --navy: #0d2b45;
+        --sky: #4a9fd4;
+        --sky-dark: #3a8bc0;
+        --grey: #f5f7fa;
+        --grey-2: #e6eaf0;
+        --text: #0d2b45;
+        --muted: #5b6b7c;
+        --radius: 14px;
+        --shadow-sm: 0 2px 8px rgba(13, 43, 69, 0.06);
+        --shadow-md: 0 8px 24px rgba(13, 43, 69, 0.1);
+        --shadow-lg: 0 20px 50px rgba(13, 43, 69, 0.15);
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-left: env(safe-area-inset-left, 0px);
+        --safe-right: env(safe-area-inset-right, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        color: var(--text);
+        background: var(--white);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 600;
+        line-height: 1.15;
+        color: var(--navy);
+        letter-spacing: -0.01em;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 6vw, 4.75rem);
+      }
+      h2 {
+        font-size: clamp(2rem, 4vw, 3.25rem);
+      }
+      h3 {
+        font-size: 1.35rem;
+      }
+      p {
+        color: var(--muted);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      section {
+        padding: 96px 0;
+        position: relative;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--sky);
+        margin-bottom: 16px;
+      }
+      .section-head {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 64px;
+      }
+      .section-head p {
+        margin-top: 14px;
+        font-size: 1.1rem;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 26px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease,
+          color 0.2s ease;
+        font-family: inherit;
+      }
+      .btn-primary {
+        background: var(--navy);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+      .btn-sky {
+        background: var(--sky);
+        color: #fff;
+      }
+      .btn-sky:hover {
+        background: var(--sky-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--navy);
+        border-color: var(--navy);
+      }
+      .btn-outline:hover {
+        background: var(--navy);
+        color: #fff;
+      }
+      .btn-outline-white {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+      .btn-outline-white:hover {
+        background: #fff;
+        color: var(--navy);
+      }
+
+      /* NAV */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding-top: var(--safe-top);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: box-shadow 0.3s ease;
+        border-bottom: 1px solid transparent;
+      }
+      .nav.scrolled {
+        box-shadow: var(--shadow-sm);
+        border-bottom-color: var(--grey-2);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px max(20px, var(--safe-right)) 16px
+          max(20px, var(--safe-left));
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .nav.scrolled .nav-inner {
+        padding: 12px 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 1.25rem;
+        color: var(--navy);
+      }
+      .brand svg {
+        width: 28px;
+        height: 28px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--navy);
+        position: relative;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--sky);
+      }
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 8px;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--navy);
+        margin: 5px 0;
+        transition: 0.3s;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links,
+        .nav .btn {
+          display: none;
+        }
+        .nav-toggle {
+          display: block;
+        }
+        .nav-links.open {
+          display: flex;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: #fff;
+          flex-direction: column;
+          padding: 24px;
+          gap: 20px;
+          box-shadow: var(--shadow-md);
+        }
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding-top: 140px;
+        padding-bottom: 80px;
+        background:
+          repeating-linear-gradient(
+            135deg,
+            transparent 0 40px,
+            rgba(13, 43, 69, 0.025) 40px 41px
+          ),
+          #fff;
+        text-align: center;
+      }
+      .hero-inner {
+        max-width: 920px;
+        margin: 0 auto;
+      }
+      .hero h1 {
+        margin-bottom: 24px;
+      }
+      .hero h1 .accent {
+        color: var(--sky);
+        font-style: italic;
+      }
+      .hero .sub {
+        font-size: 1.2rem;
+        max-width: 640px;
+        margin: 0 auto 40px;
+        color: var(--muted);
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+      }
+      .trust-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 28px;
+        padding: 18px 28px;
+        background: #fff;
+        border: 1px solid var(--grey-2);
+        border-radius: 999px;
+        box-shadow: var(--shadow-sm);
+        max-width: fit-content;
+        margin: 0 auto;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--navy);
+      }
+      .trust-row span {
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .trust-row {
+          border-radius: 18px;
+          justify-content: flex-start;
+        }
+      }
+
+      /* BEFORE/AFTER */
+      .ba-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+      }
+      .ba-card {
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--grey-2);
+      }
+      .ba-card h3 {
+        padding: 20px 20px 4px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1.05rem;
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .ba-card .cap {
+        padding: 0 20px 18px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .ba-slider {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 8/5;
+        overflow: hidden;
+        user-select: none;
+        cursor: ew-resize;
+        background: #000;
+        touch-action: none;
+      }
+      .ba-slider img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        -webkit-user-drag: none;
+      }
+      .ba-after-wrap {
+        position: absolute;
+        inset: 0;
+        width: 50%;
+        overflow: hidden;
+      }
+      .ba-after-wrap img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .ba-handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 3px;
+        background: #fff;
+        transform: translateX(-50%);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+      }
+      .ba-handle::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #fff;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .ba-handle::before {
+        content: "⇆";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--navy);
+        font-weight: 700;
+        z-index: 2;
+        font-size: 14px;
+      }
+      .ba-pill {
+        position: absolute;
+        top: 14px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #fff;
+        z-index: 3;
+      }
+      .ba-pill.before {
+        left: 14px;
+        background: rgba(220, 50, 50, 0.92);
+      }
+      .ba-pill.after {
+        right: 14px;
+        background: rgba(40, 160, 90, 0.92);
+      }
+      .proof-strip {
+        margin-top: 48px;
+        text-align: center;
+        padding: 24px;
+        background: var(--navy);
+        color: #fff;
+        border-radius: var(--radius);
+        font-weight: 500;
+      }
+      .proof-strip strong {
+        color: var(--sky);
+      }
+
+      /* SERVICES */
+      .grey-bg {
+        background: var(--grey);
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      @media (max-width: 900px) {
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .service-card {
+        background: #fff;
+        padding: 36px 28px;
+        border-radius: var(--radius);
+        border-top: 3px solid transparent;
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          border-color 0.25s;
+      }
+      .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-md);
+        border-top-color: var(--sky);
+      }
+      .service-icon {
+        font-size: 2rem;
+        margin-bottom: 14px;
+      }
+      .service-card h3 {
+        margin-bottom: 8px;
+        font-size: 1.2rem;
+      }
+      .service-card p {
+        font-size: 0.95rem;
+      }
+
+      /* WHY US */
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+      @media (max-width: 760px) {
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .why-block {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        padding: 24px;
+        border-radius: var(--radius);
+        transition: background 0.2s;
+      }
+      .why-block:hover {
+        background: var(--grey);
+      }
+      .why-icon {
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: #eaf4fb;
+        color: var(--sky);
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+      }
+      .why-block h3 {
+        margin-bottom: 6px;
+        font-size: 1.15rem;
+      }
+      .why-block p {
+        font-size: 0.95rem;
+      }
+
+      /* PRICING */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+      @media (max-width: 900px) {
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          max-width: 480px;
+          margin: 0 auto;
+        }
+      }
+      .price-card {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 36px 28px;
+        border: 1px solid var(--grey-2);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .price-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+      .price-card.featured {
+        border: 2px solid var(--sky);
+        box-shadow: var(--shadow-md);
+        transform: scale(1.03);
+      }
+      @media (max-width: 900px) {
+        .price-card.featured {
+          transform: none;
+        }
+      }
+      .badge {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--sky);
+        color: #fff;
+        padding: 6px 18px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .price-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 6px;
+      }
+      .price-card .tier-desc {
+        font-size: 0.9rem;
+        margin-bottom: 18px;
+      }
+      .price {
+        font-family: "Fraunces", serif;
+        font-size: 2.5rem;
+        color: var(--navy);
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .price small {
+        font-size: 0.85rem;
+        color: var(--muted);
+        font-weight: 400;
+        font-family: "DM Sans", sans-serif;
+      }
+      .price-features {
+        list-style: none;
+        margin: 24px 0;
+        flex-grow: 1;
+      }
+      .price-features li {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--grey-2);
+        font-size: 0.93rem;
+        color: var(--navy);
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .price-features li::before {
+        content: "✓";
+        color: var(--sky);
+        font-weight: 700;
+      }
+      .price-footnote {
+        text-align: center;
+        margin-top: 40px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* TESTIMONIALS */
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      @media (max-width: 900px) {
+        .testi-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .testi-card {
+        background: #fff;
+        padding: 32px;
+        border-radius: var(--radius);
+        border: 1px solid var(--grey-2);
+        box-shadow: var(--shadow-sm);
+      }
+      .stars {
+        color: #f4b400;
+        margin-bottom: 14px;
+        font-size: 1rem;
+        letter-spacing: 2px;
+      }
+      .testi-quote {
+        font-family: "Fraunces", serif;
+        font-size: 1.05rem;
+        line-height: 1.55;
+        color: var(--navy);
+        margin-bottom: 20px;
+        font-style: italic;
+      }
+      .testi-author {
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--navy);
+      }
+      .testi-author span {
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      /* CTA / BOOKING */
+      .cta {
+        background: var(--navy);
+        color: #fff;
+        text-align: center;
+      }
+      .cta h2 {
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      .cta .sub {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 1.15rem;
+        margin-bottom: 40px;
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .quote-form {
+        max-width: 780px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        padding: 28px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .quote-form input,
+      .quote-form select {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.95rem;
+      }
+      .quote-form input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .quote-form input:focus,
+      .quote-form select:focus {
+        outline: 2px solid var(--sky);
+        outline-offset: 1px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .quote-form select option {
+        color: var(--navy);
+      }
+      .quote-form .full {
+        grid-column: 1/-1;
+      }
+      .quote-form button {
+        padding: 16px;
+        font-size: 1rem;
+      }
+      @media (max-width: 600px) {
+        .quote-form {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cta-contact {
+        margin-top: 28px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+      }
+      .cta-contact a {
+        color: var(--sky);
+        font-weight: 500;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #091f33;
+        color: rgba(255, 255, 255, 0.7);
+        padding: 64px 0 24px;
+      }
+      .foot-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 48px;
+      }
+      @media (max-width: 760px) {
+        .foot-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .foot-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      footer h4 {
+        color: #fff;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 18px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      footer ul {
+        list-style: none;
+      }
+      footer ul li {
+        padding: 6px 0;
+        font-size: 0.92rem;
+      }
+      footer ul a:hover {
+        color: var(--sky);
+      }
+      .foot-brand .brand {
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      .foot-brand p {
+        font-size: 0.92rem;
+        max-width: 300px;
+      }
+      .foot-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 0.85rem;
+      }
+
+      /* Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 430px) {
+        section {
+          padding: 72px 0;
+        }
+
+        .container {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .hero {
+          padding-top: 150px;
+          padding-bottom: 60px;
+        }
+
+        .hero h1 {
+          font-size: 2.4rem;
+          line-height: 1.1;
+        }
+
+        .hero .sub {
+          font-size: 1rem;
+        }
+
+        .hero-ctas {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .hero-ctas .btn {
+          width: 100%;
+        }
+
+        .trust-row {
+          border-radius: 16px;
+          padding: 16px;
+          gap: 12px;
+          justify-content: center;
+        }
+
+        .ba-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .ba-slider {
+          aspect-ratio: 4 / 3;
+        }
+
+        .ba-handle::after {
+          width: 56px;
+          height: 56px;
+        }
+
+        .services-grid,
+        .pricing-grid,
+        .testi-grid,
+        .why-grid,
+        .foot-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .service-card,
+        .price-card,
+        .testi-card {
+          padding: 24px 20px;
+        }
+
+        .price {
+          font-size: 2rem;
+        }
+
+        .quote-form {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+
+        .quote-form input,
+        .quote-form select,
+        .quote-form button {
+          min-height: 54px;
+          font-size: 16px;
+        }
+
+        .cta-contact {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .foot-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+      <div class="nav-inner">
+        <a href="#" class="brand">
+          <svg viewBox="0 0 24 24" fill="#4A9FD4">
+            <path
+              d="M12 2 13.5 8 19 6l-3 5 5 2-5.5 1.5L17 20l-5-3-5 3 1.5-5.5L3 13l5-2-3-5 5.5 2z"
+            />
+          </svg>
+          Clean Canada
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#before-after">Before &amp; After</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-sky">Get a Free Quote</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="container hero-inner">
+        <h1>
+          Canada's Cleanest Spaces. <span class="accent">Guaranteed.</span>
+        </h1>
+        <p class="sub">
+          Residential &amp; commercial cleaning that meets the standard
+          Canadians expect — on time, every time.
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Book a Clean</a>
+          <a href="#before-after" class="btn btn-outline">See Our Work</a>
+        </div>
+        <div class="trust-row">
+          <span>⭐ 4.9/5 Rating</span>
+          <span>✅ Insured &amp; Bonded</span>
+          <span>🍁 Canadian Owned</span>
+          <span>🔁 Satisfaction Guaranteed</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- BEFORE / AFTER -->
+    <section id="before-after">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Proof, not promises</span>
+          <h2>See the Clean Canada Difference</h2>
+          <p>Results that speak louder than promises.</p>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-card reveal">
+            <div class="ba-slider" data-ba>
+              <img src="/images/kitchen/bef.png" alt="Kitchen before" />
+              <div class="ba-after-wrap">
+                <img src="/images/kitchen/aft.png" alt="Kitchen after" />
+              </div>
+              <div class="ba-pill before">AFTER</div>
+              <div class="ba-pill after">BEFORE</div>
+              <div class="ba-handle"></div>
+            </div>
+            <h3>Kitchen Deep Clean</h3>
+            <p class="cap">Grease, grime, and forgotten corners — gone.</p>
+          </div>
+          <div class="ba-card reveal">
+            <div class="ba-slider" data-ba>
+              <img src="/images/bathroom/bef.png" alt="Bathroom before" />
+              <div class="ba-after-wrap">
+                <img src="/images/bathroom/aft.png" alt="Bathroom after" />
+              </div>
+              <div class="ba-pill before">AFTER</div>
+              <div class="ba-pill after">BEFORE</div>
+              <div class="ba-handle"></div>
+            </div>
+            <h3>Bathroom Restoration</h3>
+            <p class="cap">Sanitized, descaled, and showroom-ready.</p>
+          </div>
+          <div class="ba-card reveal">
+            <div class="ba-slider" data-ba>
+              <img src="/images/office/bef.png" alt="Office before" />
+              <div class="ba-after-wrap">
+                <img src="/images/office/aft.png" alt="Office after" />
+              </div>
+              <div class="ba-pill before">AFTER</div>
+              <div class="ba-pill after">BEFORE</div>
+              <div class="ba-handle"></div>
+            </div>
+            <h3>Office &amp; Commercial</h3>
+            <p class="cap">Workspaces that feel as productive as they look.</p>
+          </div>
+        </div>
+        <div class="proof-strip reveal">
+          Every job is photographed before and after —
+          <strong>your proof of a perfect clean.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="grey-bg">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Services</span>
+          <h2>What We Clean</h2>
+          <p>
+            From weekly home tidies to post-construction sweeps — one trusted
+            team.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon">🏠</div>
+            <h3>Residential Cleaning</h3>
+            <p>Scheduled or one-time home cleans tailored to your routine.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🏢</div>
+            <h3>Commercial Cleaning</h3>
+            <p>
+              Offices, retail, and workspace maintenance — after hours
+              available.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🧹</div>
+            <h3>Deep Cleaning</h3>
+            <p>Top-to-bottom intensive scrub for any space, big or small.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🏗️</div>
+            <h3>Post-Construction</h3>
+            <p>Dust, debris, and finishing cleanup so you can move in fast.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🛋️</div>
+            <h3>Move In / Move Out</h3>
+            <p>Leave the old place spotless, arrive to a fresh start.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🌿</div>
+            <h3>Eco-Friendly Options</h3>
+            <p>
+              Green certified products on request — safe for pets &amp; kids.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why Clean Canada</span>
+          <h2>The Standard Canadians Expect</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-block reveal">
+            <div class="why-icon">🛡️</div>
+            <div>
+              <h3>Vetted &amp; Background-Checked Staff</h3>
+              <p>
+                Every cleaner passes a rigorous screening process before they
+                ever step into your space.
+              </p>
+            </div>
+          </div>
+          <div class="why-block reveal">
+            <div class="why-icon">🌿</div>
+            <div>
+              <h3>Eco-Safe Products</h3>
+              <p>
+                Non-toxic formulas, pet and child safe options available on
+                every job.
+              </p>
+            </div>
+          </div>
+          <div class="why-block reveal">
+            <div class="why-icon">📅</div>
+            <div>
+              <h3>Flexible Scheduling</h3>
+              <p>
+                Book evenings, weekends, and last-minute cleans — we work around
+                your week.
+              </p>
+            </div>
+          </div>
+          <div class="why-block reveal">
+            <div class="why-icon">✅</div>
+            <div>
+              <h3>100% Satisfaction Guarantee</h3>
+              <p>
+                Not happy with a spot we missed? We come back. No questions, no
+                charge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="grey-bg">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pricing</span>
+          <h2>Simple, Transparent Pricing</h2>
+          <p>No hidden fees. No surprise add-ons. Just clean.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <h3>Essential</h3>
+            <p class="tier-desc">Starter home clean</p>
+            <div class="price">$129<small> / visit</small></div>
+            <ul class="price-features">
+              <li>Up to 2 bedrooms, 1 bath</li>
+              <li>Kitchen &amp; living areas</li>
+              <li>Dusting &amp; vacuuming</li>
+              <li>Trash removal</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Book Now</a>
+          </div>
+          <div class="price-card featured reveal">
+            <div class="badge">Most Popular</div>
+            <h3>Standard</h3>
+            <p class="tier-desc">Full residential package</p>
+            <div class="price">$199<small> / visit</small></div>
+            <ul class="price-features">
+              <li>Up to 4 bedrooms, 2 baths</li>
+              <li>Full kitchen &amp; bathrooms</li>
+              <li>Interior windows &amp; baseboards</li>
+              <li>Appliance exteriors</li>
+              <li>Photo proof included</li>
+            </ul>
+            <a href="#contact" class="btn btn-sky">Book Now</a>
+          </div>
+          <div class="price-card reveal">
+            <h3>Premium</h3>
+            <p class="tier-desc">Deep clean + add-ons</p>
+            <div class="price">$299<small> / visit</small></div>
+            <ul class="price-features">
+              <li>Everything in Standard</li>
+              <li>Inside oven &amp; fridge</li>
+              <li>Cabinet interiors</li>
+              <li>Eco-friendly products</li>
+              <li>Priority scheduling</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Book Now</a>
+          </div>
+        </div>
+        <p class="price-footnote reveal">
+          Custom quotes available for commercial spaces.
+          <a href="#contact" style="color: var(--sky); font-weight: 600"
+            >Contact us for a free walkthrough.</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Reviews</span>
+          <h2>What Canadians Are Saying</h2>
+        </div>
+        <div class="testi-grid">
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-quote">
+              "They cleaned our kitchen backsplash so well I thought we'd
+              replaced the tile. Booking online took two minutes and the crew
+              showed up exactly on time."
+            </p>
+            <div class="testi-author">Sarah M. <span>— Toronto, ON</span></div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-quote">
+              "We use Clean Canada for our downtown office twice a week. The
+              boardroom glass has never looked better and our team actually
+              notices the difference on Monday mornings."
+            </p>
+            <div class="testi-author">David L. <span>— Calgary, AB</span></div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-quote">
+              "Moved out of our condo last weekend and got our full damage
+              deposit back — the landlord literally said it was the cleanest
+              unit she'd seen all year. Worth every dollar."
+            </p>
+            <div class="testi-author">
+              Amélie R. <span>— Montréal, QC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / CONTACT -->
+    <section id="contact" class="cta">
+      <div class="container">
+        <div class="reveal">
+          <h2>Ready for a Spotless Space?</h2>
+          <p class="sub">Get your free quote in under 2 minutes.</p>
+        </div>
+        <form
+          class="quote-form reveal"
+          onsubmit="event.preventDefault();alert('Thanks! We\\'ll be in touch within 1 business hour.');this.reset();"
+        >
+          <input type="text" placeholder="Full Name" required />
+          <input type="email" placeholder="Email Address" required />
+          <input type="tel" placeholder="Phone Number" required />
+          <select required>
+            <option value="">Service Type</option>
+            <option>Residential Cleaning</option>
+            <option>Commercial Cleaning</option>
+            <option>Deep Cleaning</option>
+            <option>Post-Construction</option>
+            <option>Move In / Move Out</option>
+          </select>
+          <input type="date" class="full" required />
+          <button type="submit" class="btn btn-sky full">
+            Request My Free Quote
+          </button>
+        </form>
+        <p class="cta-contact reveal">
+          Or call us:
+          <a href="tel:+18005550199">1-800-555-0199</a> &nbsp;·&nbsp;
+          <a href="mailto:hello@cleancanada.ca">hello@cleancanada.ca</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <div class="brand" style="color: #fff">
+              <svg
+                viewBox="0 0 24 24"
+                fill="#4A9FD4"
+                style="width: 28px; height: 28px"
+              >
+                <path
+                  d="M12 2 13.5 8 19 6l-3 5 5 2-5.5 1.5L17 20l-5-3-5 3 1.5-5.5L3 13l5-2-3-5 5.5 2z"
+                />
+              </svg>
+              Clean Canada
+            </div>
+            <p>Proudly serving homes and businesses across Canada.</p>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#before-after">Before &amp; After</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#testimonials">Reviews</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Residential</a></li>
+              <li><a href="#services">Commercial</a></li>
+              <li><a href="#services">Deep Cleaning</a></li>
+              <li><a href="#services">Move In / Out</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>1-800-555-0199</li>
+              <li>hello@cleancanada.ca</li>
+              <li>Mon–Sat · 8am–8pm</li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <div>© 2025 Clean Canada. All rights reserved.</div>
+          <div>
+            <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Nav scroll effect
+      const nav = document.getElementById("nav");
+      window.addEventListener("scroll", () => {
+        nav.classList.toggle("scrolled", window.scrollY > 20);
+      });
+
+      // Mobile nav
+      document.getElementById("navToggle").addEventListener("click", () => {
+        document.getElementById("navLinks").classList.toggle("open");
+      });
+      document
+        .querySelectorAll("#navLinks a")
+        .forEach((a) =>
+          a.addEventListener("click", () =>
+            document.getElementById("navLinks").classList.remove("open"),
+          ),
+        );
+
+      // Before/After sliders
+      document.querySelectorAll("[data-ba]").forEach((slider) => {
+        const afterWrap = slider.querySelector(".ba-after-wrap");
+        const afterImg = afterWrap.querySelector("img");
+        const handle = slider.querySelector(".ba-handle");
+        let dragging = false;
+
+        const setPos = (clientX) => {
+          const rect = slider.getBoundingClientRect();
+          let x = clientX - rect.left;
+          x = Math.max(0, Math.min(rect.width, x));
+          const pct = (x / rect.width) * 100;
+          afterWrap.style.width = pct + "%";
+          handle.style.left = pct + "%";
+          // Keep the after image aligned to the slider, not to the clipped wrapper
+          afterImg.style.width = rect.width + "px";
+          afterImg.style.maxWidth = "none";
+        };
+
+        const start = (e) => {
+          dragging = true;
+          slider.style.cursor = "grabbing";
+          move(e);
+        };
+        const move = (e) => {
+          if (!dragging) return;
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          setPos(cx);
+          if (e.cancelable) e.preventDefault();
+        };
+        const end = () => {
+          dragging = false;
+          slider.style.cursor = "ew-resize";
+        };
+
+        slider.addEventListener("mousedown", start);
+        window.addEventListener("mousemove", move);
+        window.addEventListener("mouseup", end);
+        slider.addEventListener("touchstart", start, { passive: true });
+        window.addEventListener("touchmove", move, { passive: false });
+        window.addEventListener("touchend", end);
+
+        // initial align
+        const init = () => {
+          const rect = slider.getBoundingClientRect();
+          afterImg.style.width = rect.width + "px";
+          afterImg.style.maxWidth = "none";
+        };
+        if (afterImg.complete) init();
+        else afterImg.addEventListener("load", init);
+        window.addEventListener("resize", init);
+      });
+
+      // Reveal on scroll
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
