@@ -1239,8 +1239,11 @@
         </div>
         <form
           class="quote-form reveal"
-          onsubmit="event.preventDefault();alert('Thanks! We\\'ll be in touch within 1 business hour.');this.reset();"
-          ,
+          onsubmit="
+            event.preventDefault();
+            alert(`Thanks! We'll be in touch within 1 business hour.`);
+            this.reset();
+          "
         >
           <input type="text" placeholder="Full Name" required />
           <input type="email" placeholder="Email Address" required />
